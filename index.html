@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth scroll-pt-24">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thuyen's Portfolio</title>
+
+  <!-- File css, js -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Link icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Link Tailwind CSS -->
+  <!-- <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"> -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> -->
+  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/4.3.2/lib.min.js" integrity="sha512-DYTLafci1AGCm2qyilRQEjUDcDvP7l98x4OVhhD+3x5FbWqnkh/5aujR9RYVqqkmZ7u8ihrTOiMntryeHK7n1A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script> -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: { DEFAULT: '#0B0F14', light: '#F7F9FB' },
+            surface: { DEFAULT: '#121821', light: '#FFFFFF' },
+            border: { DEFAULT: '#1F2937', light: '#E3E8ED' },
+            ink: { DEFAULT: '#E6EDF3', light: '#0B0F14' },
+            muted: { DEFAULT: '#8B98A5', light: '#5B6B79' },
+            primary: { DEFAULT: '#2CFF05', }
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="font-body text-black dark:text-white transition-colors duration-500 selection:bg-amber/30">
+  <div class="">
+    <!-- Header & Sidebar -->
+    <header
+      class="fixed border-b shadow-lg border-gray-300 dark:border-gray-600 top-0 left-0 w-full h-20 flex items-center justify-between bg-white dark:bg-black text-black dark:text-primary z-50 px-2 md:px-4">
+      <!-- Nav with links for Tablet, Desktop -->
+      <div class="container flex mx-auto h-full items-center justify-between px-4 md:px-24">
+        <div class="hidden md:block flex h-full items-center justify-between mx-auto">
+          <ul class=" flex h-full items-center justify-between gap-4 md:gap-8 text-sm md:text-lg font-medium">
+            <li><a href=" #about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="flex h-full ms-auto items-center justify-between gap-2 md:gap-4">
+          <!-- toggle theme -->
+          <button id="theme-toggle" class="h-10 w-10 rounded-md p-2 
+              text-yellow-400/80 dark:text-sky-500
+              hover:text-primary dark:hover:text-primary
+              border border-yellow-400/60 dark:border-blue-400/80  dark:hover:border-primary hover:border-primary 
+              focus:outline-none cursor-pointer flex items-center justify-center transition duration-300 ease-in-out">
+            <div id="icon-moon" class="hidden">
+              <i class="fa-solid fa-moon"></i>
+            </div>
+            <div class="hidden" id="icon-sun">
+              <i class="fa-solid fa-sun"></i>
+            </div>
+          </button>
+
+          <!-- toggle menu -->
+          <button id="menu-toggle"
+            class="md:hidden h-10 w-10 rounded-md text-dark dark:text-white hover:text-primary dark:hover:text-primary border border-gray dark:hover:border-primary hover:border-primary p-2 focus:outline-none cursor-pointer flex items-center justify-center transition duration-300 ease-in-out">
+            <div id="skills-grid" class="mt-6 grid gap-4 md:grid-cols-2"></div>
+            <div class="" id="icon-toggle-menu">
+              <i class="fas fa-bars"></i>
+            </div>
+          </button>
+          <button id="menu-toggle" class="md:hidden text-white focus:outline-none">
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <!-- <div class="relative md:hidden">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div> -->
+    </header>
+
+    <div
+      class="container mx-auto main-content pt-20 px-4 md:px-24 min-h-screen bg-slate-100/70 dark:bg-black/95 transition-colors duration-500">
+      <!-- Content -->
+      <!-- Summary -->
+      <section id="summary" class="mb-10 mt-8 pb-8 grid-lines border-b border-gray-300 dark:border-gray-800 ">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Hi, I'm Tran Minh Thuyen,</h1>
+        <h1 class="text-black/80 dark:text-white/80 text-3xl md:text-4xl font-bold mb-4">Full-stack Developer Intern
+        </h1>
+        <p class="text-justify text-black/70 dark:text-white/70 text-lg md:text-xl mt-2 md:w-2/3">
+          Final-year Software Engineering student experienced in building scalable RESTful APIs using Java, Node.js, and
+          Python. Seeking a Developer Intern position to contribute to real-world projects while growing into a
+          Software Engineer capable of designing high-availability systems.
+        </p>
+
+        <!--  -->
+        <div class="mt-8 flex items-center justify-start gap-4">
+          <!-- xem du an -->
+          <button>
+            <a href="#projects"
+              class="px-4 py-2 bg-primary/70 text-black font-semibold rounded-md hover:bg-primary/90 transition duration-300 ease-in-out">
+              View Projects <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+          </button>
+
+          <!-- contact -->
+          <button>
+            <a href="#contact"
+              class="px-4 py-2 bg-yellow-500 text-black font-semibold rounded-md hover:bg-yellow-600 transition duration-300 ease-in-out">
+              Contact Me
+            </a>
+          </button>
+        </div>
+
+        <div class="mt-8 grid grid-cols-3 max-w-lg border-t border-border pt-4">
+          <div>
+            <div class="font-mono text-2xl sm:text-3xl font-semibold text-black-100 dark:text-white">4</div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mt-1">Projects</div>
+          </div>
+          <div>
+            <div class="font-mono text-2xl sm:text-3xl font-semibold text-black-100 dark:text-white">3</div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mt-1">Programming Languages</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about"
+        class="mb-10 flex justify-between flex-col md:flex-row gap-4 md:gap-8 border-b border-gray-300 pb-8 dark:border-gray-800">
+        <!-- md >= 2/5 w -->
+        <h1 class="text-primary text-3xl md:text-4xl font-bold mb-4 md:mb-0 md:w-2/5">I. About Me</h1>
+
+        <div class="md:w-3/5">
+          <p class="text-black/70 dark:text-white/70 text-lg md:text-xl text-justify mb-2">
+            Hello! I'm Trần Minh Thuyên, a Software Engineering student at Ton Duc Thang University with a deep passion
+            for
+            backend development and scalable architecture.
+            While my technical toolkit centers around Java, Node.js,
+            and React, my true drive comes from solving complex logical problems and structuring code that is both
+            efficient
+            and maintainable.
+          </p>
+          <p class="text-black/70 dark:text-white/70 text-lg md:text-xl text-justify mb-2">
+            My journey into software development is fueled by curiosity. Through hands-on experiences like building
+            distributed systems, I've developed a strong appreciation for clean architecture and system optimization. I
+            don't just want to write code that works; I want to understand how it operates under the hood and how it
+            handles
+            scale.
+          </p>
+          <p class="text-black/70 dark:text-white/70 text-lg md:text-xl text-justify mb-2">
+            Currently, I am eager to bring my technical foundation, proactive learning mindset, and collaborative spirit
+            to
+            a dynamic team as a Developer Intern.
+          </p>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="mb-10">
+        <h1 class="text-primary text-3xl md:text-4xl font-bold mb-4 md:mb-0 md:w-2/5">II. Skills</h1>
+
+
+
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="mb-10">
+        <h1 class="text-primary text-3xl md:text-4xl font-bold mb-4 md:mb-0 md:w-2/5">III. Projects</h1>
+
+
+
+      </section>
+
+      <!-- Education -->
+      <section id="education" class="mb-10">
+        <h1 class="text-primary text-3xl md:text-4xl font-bold mb-4 md:mb-0 md:w-2/5">IV. Education</h1>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="mb-10">
+        <h1 class="text-primary text-3xl md:text-4xl font-bold mb-4 md:mb-0 md:w-2/5">V. Contact</h1>
+      </section>
+    </div>
+
+    <!-- Footer -->
+
+    <footer class="container mx-auto bg-gray-800 text-white py-4 text-center">
+      <p>&copy; 2024 Thuyen's Portfolio. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+
+
+<!-- Script Toggle -->
+<script>
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('theme-toggle');
+  const iconMoon = document.getElementById('icon-moon');
+  const iconSun = document.getElementById('icon-sun');
+  const menuToggle = document.getElementById('menu-toggle');
+
+  // ===========
+  // Toggle theme
+  const setTheme = (isDark) => {
+    console.log('Theme', isDark ? 'Dark' : 'Light');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    root.classList.toggle('dark', isDark);
+    iconMoon.classList.toggle('hidden', !isDark);
+    iconSun.classList.toggle('hidden', isDark);
+  }
+
+  // order: localStorage -> system preference -> default light
+  const storedTheme = localStorage.getItem('theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  setTheme(storedTheme ? storedTheme === 'dark' : prefersDark);
+
+  themeToggle.addEventListener('click', () => {
+    const isDark = root.classList.contains('dark');
+    setTheme(!isDark);
+  });
+
+
+  // ===========
+  // Toggle menu mobile
+  // Mobile menu
+  // const menuToggle = document.getElementById('menuToggle');
+  // const mobileMenu = document.getElementById('mobileMenu');
+  // menuToggle.addEventListener('click', () => {
+  //   mobileMenu.classList.toggle('hidden');
+  // });
+  // mobileMenu.querySelectorAll('a').forEach(a => {
+  //   a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+  // });
+</script>
+
+<!-- scripts render -->
+
+<script type="module">
+  import { data } from './script.js';
+  console.log(data)
+
+</script>
+
+</script>
+
+</html>
