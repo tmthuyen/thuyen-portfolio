@@ -64,8 +64,10 @@
 </head>
 
 <body class="font-body text-black dark:text-white transition-colors duration-500 selection:bg-amber/30">
-  <!-- <div class="container mx-auto">
-  </div> -->
+
+  <!-- Scroll Progress Bar chia theo Section -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-primary z-[60] w-0 transition-all duration-300"></div>
+
   <div class="header-container">
     <!-- Header & Sidebar -->
     <header class="fixed z-50  
@@ -79,7 +81,7 @@
       <div class="w-full flex h-full items-center justify-between px-4 md:px-24">
         <div class="logo">
           <!-- Logo kèm SVG Icon Terminal -->
-          <a href="#home" class="flex items-center gap-2 group">
+          <a href="#introduction" class="flex items-center gap-2 group">
             <!-- Icon SVG Terminal -->
             <div class="p-2 bg-gray-900 text-white rounded-lg group-hover:bg-primary transition-colors">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
@@ -100,28 +102,28 @@
         <div class="hidden md:block flex h-full items-center justify-between mx-auto me-4">
           <ul class="font-mono flex h-full items-center justify-between gap-4 md:gap-8 text-sm md:text-lg font-medium">
             <li
-              class="active nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
-              <a href="#">Home</a>
+              class="active text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-primary/90">
+              <a class="nav-link cursor-pointer" href="#introduction">Home</a>
             </li>
             <li
-              class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
-              <a href="#about">About</a>
+              class="text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-primary/90">
+              <a class="nav-link cursor-pointer" href="#about">About</a>
             </li>
             <li
-              class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
-              <a href="#skills">Skills</a>
+              class="text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-primary/90">
+              <a class="nav-link cursor-pointer" href="#skills">Skills</a>
             </li>
             <li
-              class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
-              <a href="#projects">Projects</a>
+              class="text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-primary/90">
+              <a class="nav-link cursor-pointer" href="#projects">Projects</a>
             </li>
             <li
-              class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
-              <a href="#education">Education</a>
+              class="text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-primary/90">
+              <a class="nav-link cursor-pointer" href="#education">Education</a>
             </li>
             <li
-              class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
-              <a href="#contact">Contact</a>
+              class="text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-primary/90">
+              <a class="nav-link cursor-pointer" href="#contact">Contact</a>
             </li>
           </ul>
         </div>
@@ -174,29 +176,29 @@
 
       <ul
         class="font-mono mxs-auto flex flex-col h-full items-center justify-start gap-4 md:gap-8 text-sm md:text-lg font-medium">
-        <li
-          class="active nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
-          <a href="#">Home</a>
+        <li class="active text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 
+          hover:font-medium hover:border-primary/90">
+          <a class=" nav-link cursor-pointer" href="#introduction">Home</a>
         </li>
         <li
-          class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
-          <a href="#about">About</a>
+          class="text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-primary/90">
+          <a class="nav-link cursor-pointer" href="#about">About</a>
         </li>
         <li
-          class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
-          <a href="#skills">Skills</a>
+          class="text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-primary/90">
+          <a class="nav-link cursor-pointer" href="#skills">Skills</a>
         </li>
         <li
-          class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
-          <a href="#projects">Projects</a>
+          class="text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-primary/90">
+          <a class="nav-link cursor-pointer" href="#projects">Projects</a>
         </li>
         <li
-          class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
-          <a href="#education">Education</a>
+          class="text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-primary/90">
+          <a class="nav-link cursor-pointer" href="#education">Education</a>
         </li>
         <li
-          class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
-          <a href="#contact">Contact</a>
+          class="text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-primary/90">
+          <a class="nav-link cursor-pointer" href="#contact">Contact</a>
         </li>
       </ul>
     </div>
@@ -331,7 +333,7 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="reveal  px-4 md:px-24 py-10 border-b border-gray-300 dark:border-gray-800 ">
+    <section id="contact" class="reveal  px-4 md:px-24 py-10 ">
       <h1 class="text-primary text-3xl md:text-4xl font-bold mb-4 md:mb-0 md:w-2/5">V. Contact</h1>
       <div id="contact-content" class="mt-6"></div>
     </section>
@@ -340,7 +342,7 @@
   <!-- Footer -->
 
   <!-- <footer class="container mx-auto bg-gray-800 text-white py-4 text-center"> -->
-  <footer class="border-t shadow-lg border-gray-300 dark:border-gray-600 top-0 left-0 w-full h-20 flex items-center
+  <footer class="border-t mt-8 shadow-lg border-gray-300 dark:border-gray-600 top-0 left-0 w-full h-20 flex items-center
     justify-between bg-white dark:bg-black text-black dark:text-primary z-50 py-2 px-4 md:px-24">
     <div class="container mx-auto font-mono flex flex-col md:flex-row h-full items-center md:justify-between">
       <p class="">&copy; 2026 Tran Minh Thuyen</p>
@@ -353,7 +355,7 @@
 <!-- Script Toggle -->
 <script>
   const navLinks = document.querySelectorAll('.nav-link');
-  const activeNavClasses = ['!text-primary', 'dark:!text-primary', 'font-medium', 'border-b-4', 'border-primary'];
+  const activeNavClasses = ['font-medium'];
 
   navLinks.forEach((navLink) => {
     // check active class for each navLink
@@ -619,6 +621,127 @@
   } else {
     typedText.textContent = introductionText;
   }
+</script>
+
+<script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section');
+
+    // BIẾN KHÓA: Dùng để chặn Scroll Spy khi đang click cuộn trang
+    let isClickScrolling = false;
+
+    // Hàm tiện ích để cập nhật giao diện Active
+    function updateActiveNav(targetHref) {
+      navLinks.forEach(link => {
+        const parentLi = link.parentElement;
+        // Xóa active hiện tại
+        parentLi.classList.remove('text-primary/90', 'border-b-4', 'border-primary/90', 'active');
+        parentLi.classList.add('text-black', 'dark:text-white');
+
+        // Thêm active cho link khớp
+        if (link.getAttribute('href') === targetHref) {
+          parentLi.classList.remove('text-black', 'dark:text-white');
+          parentLi.classList.add('text-primary/90', 'border-b-4', 'border-primary/90', 'active');
+        }
+      });
+    }
+
+    // ==========================================
+    // 1. CLICK VÀO LINK KHÔNG ĐỔI URL VÀ CUỘN MƯỢT
+    // ==========================================
+    navLinks.forEach(link => {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        // BẬT KHÓA: Đang cuộn do click
+        isClickScrolling = true;
+
+        const targetHref = this.getAttribute('href');
+        const targetId = targetHref.substring(1);
+        const targetSection = document.getElementById(targetId);
+
+        // Cập nhật class active NGAY LẬP TỨC cho link vừa click
+        updateActiveNav(targetHref);
+
+        if (targetSection) {
+          // Trừ hao khoảng 80px để nội dung không bị Navbar che mất
+          const navbarHeight = 80;
+          const targetPosition = targetSection.offsetTop - navbarHeight;
+
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+
+          // TẮT KHÓA: Mở lại Scroll Spy sau 800ms (chờ cuộn xong)
+          setTimeout(() => {
+            isClickScrolling = false;
+          }, 800); // Bạn có thể tăng lên 1000 nếu trang quá dài và cuộn chậm
+        }
+      });
+    });
+
+    // ==========================================
+    // 2. SCROLL SPY - ĐỔI MÀU THẺ <li> KHI CUỘN CHUỘT
+    // ==========================================
+    const observerOptions = {
+      root: null,
+      rootMargin: '-20% 0px -80% 0px',
+      threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      // NẾU ĐANG CUỘN BẰNG CLICK THÌ BỎ QUA KHÔNG LÀM GÌ CẢ
+      if (isClickScrolling) return;
+
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const currentSectionId = entry.target.getAttribute('id');
+          updateActiveNav(`#${currentSectionId}`);
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+
+
+    const progressBar = document.getElementById('scroll-progress');
+
+    // Hàm tiện ích để cập nhật giao diện Active và Thanh tiến trình
+    function updateActiveNav(targetHref) {
+      let activeIndex = 0; // Biến lưu vị trí section hiện tại
+
+
+      navLinks.forEach((link, index) => {
+        const parentLi = link.parentElement;
+        // Xóa active hiện tại
+        parentLi.classList.remove('text-primary/90', 'border-b-4', 'border-primary/90', 'active');
+        parentLi.classList.add('text-black', 'dark:text-white');
+
+        // Thêm active cho link khớp
+        if (link.getAttribute('href') === targetHref) {
+          parentLi.classList.remove('text-black', 'dark:text-white');
+          parentLi.classList.add('text-primary/90', 'border-b-4', 'border-primary/90', 'active');
+
+          // Lưu lại số thứ tự của section đang active (index bắt đầu từ 0)
+          console.log('Active section index:', index);
+          activeIndex = index % (navLinks.length / 2); // Đảm bảo index không vượt quá số lượng section
+        }
+
+      });
+
+      // TÍNH TOÁN THANH TIẾN TRÌNH (Dựa trên số lượng section)
+      if (progressBar) {
+        const totalSections = navLinks.length / 2;
+        // Công thức: (Vị trí hiện tại + 1) / Tổng số section * 100
+        const progressPercentage = ((activeIndex + 1) / totalSections) * 100;
+        progressBar.style.width = progressPercentage + '%';
+      }
+    }
+  });
 </script>
 
 </html>
