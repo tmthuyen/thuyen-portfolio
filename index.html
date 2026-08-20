@@ -80,10 +80,15 @@
   <!-- <div class="container mx-auto">
   </div> -->
   <!-- Header & Sidebar -->
-  <header
-    class="fixed backdrop-blur-md border-b shadow-lg border-gray-300 dark:border-gray-600 top-0 left-0 w-full h-20 flex items-center justify-between bg-white dark:bg-black text-black dark:text-primary z-50 px-2 md:px-4">
+  <header class="fixed z-50  
+    backdrop-blur-lg backdrop-saturate-150
+    bg-white/50 dark:bg-black/50
+    shadow-lg border-b border-white/30 dark:border-black/30
+    text-black dark:text-primary 
+    top-0 w-full h-20 flex items-center  
+    ">
     <!-- Nav with links for Tablet, Desktop -->
-    <div class="container flex mx-auto h-full items-center justify-between px-4 md:px-8">
+    <div class="w-full flex h-full items-center justify-between px-4 md:px-24">
       <div class="hidden md:block flex h-full items-center justify-between mx-auto me-4">
         <ul class="font-mono flex h-full items-center justify-between gap-4 md:gap-8 text-sm md:text-lg font-medium">
           <li
@@ -139,24 +144,38 @@
         </button> -->
 
       </div>
-
-
     </div>
     <!-- Sidebar -->
-    <div id="mobileMenu" class="absolute invisible opacity-0 pointer-events-none -translate-y-full backdrop-blur-md 
-      border-b shadow-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-primary
-      top-0 left-0 right-0 w-full h-auto flex items-center justify-between 
-      flex flex-col items-center
+    <!-- 
+     top-20 right-0
+      w-full md:w-80 h-[calc(100vh-5rem)]
+      flex flex-col items-end
+      bg-white/80 dark:bg-black/80
+      backdrop-blur-md backdrop-saturate-150
+      border-l border-white/30 dark:border-black/30
+      shadow-lg
       transition-all duration-300 ease-in-out
-      translate-y-0 
-      py-6 z-50">
+      py-6 z-[60]">
+     -->
+    <div id="mobileMenu" class="
+      absolute invisible opacity-0 pointer-events-none -translate-y-full 
+      backdrop-blur-md 
+      bg-white/90 dark:bg-black/90
+      border-b border-white/30 dark:border-black/30
+      shadow-lg 
+      text-black dark:text-primary
+      top-0  right-0 
+      w-full 
+      flex flex-col items-center justify-start
+      translate-y-0 transition-all duration-300 ease-in-out
+      py-6 z-100">
       <button id="mobile-close-menu" class="ms-auto me-8 text-black dark:text-white hover:text-primary dark:hover:text-primary
         focus:outline-none cursor-pointer">
         <i class="fas fa-times"></i>
       </button>
 
       <ul
-        class="font-mono mx-auto flex flex-col h-full items-center justify-between gap-4 md:gap-8 text-sm md:text-lg font-medium">
+        class="font-mono mxs-auto flex flex-col h-full items-center justify-between gap-4 md:gap-8 text-sm md:text-lg font-medium">
         <li
           class="active nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
           <a href="#">Home</a>
@@ -186,12 +205,13 @@
 
   </header>
 
-  <div
-    class=" mx-auto main-content pt-20 px-4 md:px-24 min-h-screen bg-slate-100/70 dark:bg-black/95 transition-colors duration-500">
+  <div class=" mx-auto main-content pt-20 min-h-screen bg-slate-100/70 dark:bg-black/95 transition-colors duration-500">
+    <!-- background -->
+
     <!-- Content -->
     <!-- Summary -->
     <section id="introduction"
-      class="reveal mb-10 mt-8 md:mt-20 pb-8 grid-lines border-b border-gray-300 dark:border-gray-800 ">
+      class="reveal grid-lines px-4 md:px-24 pb-10 pt-10 md:pt-20 border-b border-gray-300 dark:border-gray-800">
       <h1 id="typed-text"
         class="typed-text text-2xl leading-tight sm:text-3xl md:text-5xl min-h-[3rem] sm:min-h-[5rem] md:min-h-[6rem] font-bold mb-4">
       </h1>
@@ -254,37 +274,37 @@
 
     <!-- About -->
     <section id="about"
-      class="reveal mb-10 flex justify-between flex-col lg:flex-row gap-4 md:gap-8 border-b border-gray-300 pb-8 dark:border-gray-800">
+      class="reveal  px-4 md:px-24 py-10 flex justify-between flex-col lg:flex-row gap-4 md:gap-8 border-b border-gray-300 pb-8 dark:border-gray-800">
       <!-- md >= 2/5 w -->
-      <h1 class="text-primary text-3xl md:text-4xl font-bold mb-4 md:mb-0 lg:w-2/5">I. About Me</h1>
+      <h1 class="text-primary text-3xl md:text-4xl font-bold mb-4 md:mb-0 lg:w-1/3">I. About Me</h1>
 
-      <div class="lg:w-3/5 text-black/60 dark:text-white/60 bg-white/70 dark:bg-gray-900/60 rounded-lg p-4 md:p-6">
+
+      <div class="lg:w-3/4
+        text-black/60 dark:text-white/60 
+        rounded-lg border border-gray-300 bg-white/70 p-5 dark:border-gray-800 dark:bg-gray-900/60
+        p-4 md:p-6">
         <p class=" text-lg md:text-xl text-justify mb-2">
-          Hello! I'm Tran Minh Thuyen, a Software Engineering student at Ton Duc Thang University with a deep passion
-          for
-          backend development and scalable architecture.
-          While my technical toolkit centers around Java, Node.js,
-          and React, my true drive comes from solving complex logical problems and structuring code that is both
-          efficient
-          and maintainable.
+          Hello! I'm Tran Minh Thuyen, a Full-stack Developer with a strong focus on Backend development. My core
+          passion lies in building robust applications, designing scalable systems, and continuously exploring various
+          software design patterns and architectural concepts.
         </p>
         <p class=" text-lg md:text-xl text-justify mb-2">
-          My journey into software development is fueled by curiosity. Through hands-on experiences like building
-          distributed systems, I've developed a strong appreciation for clean architecture and system optimization. I
-          don't just want to write code that works; I want to understand how it operates under the hood and how it
-          handles
-          scale.
+          Beyond just making features work, I am driven by a deep curiosity to understand how software operates under
+          the hood. In every project, my ultimate goal is to engineer systems that are secure, reliable, and capable of
+          handling high loads effortlessly.
         </p>
+
         <p class=" text-lg md:text-xl text-justify mb-2">
-          Currently, I am eager to bring my technical foundation, proactive learning mindset, and collaborative spirit
-          to
-          a dynamic team as a Developer Intern.
+          To achieve this, I strictly adhere to SOLID principles and prioritize writing clean code. I always ensure that
+          my logic is highly reusable and easy to maintain. Additionally, I place a strong emphasis on database query
+          optimization to maximize overall performance. I am currently looking for an environment where I can contribute
+          these values while continuing to grow as a software engineer.
         </p>
       </div>
     </section>
 
     <!-- Skills -->
-    <section id="skills" class="reveal mb-10">
+    <section id="skills" class="reveal  px-4 md:px-24 py-10 border-b border-gray-300 dark:border-gray-800 ">
       <h1 class="text-primary text-3xl md:text-4xl font-bold mb-4 md:mb-0 md:w-2/5">II. Skills</h1>
 
       <div id="skills-grid" class="mt-6 grid gap-4 lg:grid-cols-2"></div>
@@ -292,10 +312,10 @@
     </section>
 
     <!-- Projects -->
-    <section id="projects" class="reveal mb-10">
+    <section id="projects" class="reveal  px-4 md:px-24 py-10 border-b border-gray-300 dark:border-gray-800 ">
       <h1 class="text-primary text-3xl md:text-4xl font-bold mb-4 md:mb-0 md:w-2/5">III. Projects</h1>
 
-      <div id="projects-grid" class="mt-6 grid gap-4 lg:grid-cols-2"></div>
+      <div id="projects-grid" class="mt-6 grid gap-8 lg:grid-cols-2"></div>
 
       <div class="flex justify-center mt-6">
         <button id="load-more-projects"
@@ -308,13 +328,13 @@
     </section>
 
     <!-- Education -->
-    <section id="education" class="reveal mb-10">
+    <section id="education" class="reveal  px-4 md:px-24 py-10 border-b border-gray-300 dark:border-gray-800 ">
       <h1 class="text-primary text-3xl md:text-4xl font-bold mb-4 md:mb-0 md:w-2/5">IV. Education</h1>
       <div id="education-list" class="mt-6"></div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="reveal pb-10">
+    <section id="contact" class="reveal  px-4 md:px-24 py-10 border-b border-gray-300 dark:border-gray-800 ">
       <h1 class="text-primary text-3xl md:text-4xl font-bold mb-4 md:mb-0 md:w-2/5">V. Contact</h1>
       <div id="contact-content" class="mt-6"></div>
     </section>
@@ -323,10 +343,9 @@
   <!-- Footer -->
 
   <!-- <footer class="container mx-auto bg-gray-800 text-white py-4 text-center"> -->
-  <footer
-    class="border-t shadow-lg border-gray-300 dark:border-gray-600 top-0 left-0 w-full h-20 flex items-center justify-between bg-white dark:bg-black text-black dark:text-primary z-50 p-2 md:p-4">
-    <div
-      class="container mx-auto font-mono flex flex-col md:flex-row gap-2 h-full items-center md:justify-between px-4 md:px-24">
+  <footer class="border-t shadow-lg border-gray-300 dark:border-gray-600 top-0 left-0 w-full h-20 flex items-center
+    justify-between bg-white dark:bg-black text-black dark:text-primary z-50 py-2 px-4 md:px-24">
+    <div class="container mx-auto font-mono flex flex-col md:flex-row h-full items-center md:justify-between">
       <p class="">&copy; 2026 Tran Minh Thuyen</p>
       <p class="">Built with HTML · Tailwind CSS</p>
     </div>
@@ -394,6 +413,23 @@
   mobileMenu.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', () => mobileMenu.classList.remove('menu-open'));
   });
+
+  // check click nêu click ra ngoài menu thì đóng menu
+  document.addEventListener('click', (event) => {
+    // console.log('Click event:', event.target);
+    // console.log('Mobile menu:', mobileMenu);
+    // console.log('bars', menuToggle);
+    // // mobileMenu.classList.contains('menu-open')
+    // console.log('Mobile menu is open:', mobileMenu.classList.contains('menu-open'));
+    if (event.target !== mobileMenu
+      && !mobileMenu.contains(event.target)
+      && mobileMenu.classList.contains('menu-open')
+      && menuToggle !== event.target
+      && !menuToggle.contains(event.target)) {
+      // console.log('Click outside menu');
+      mobileMenu.classList.remove('menu-open');
+    }
+  });
 </script>
 
 <!-- scripts render -->
@@ -441,7 +477,7 @@
         </li>
       `).join('');
     const projectCard = document.createElement('article');
-    projectCard.className = 'overflow-hidden w-full border border-gray-300 rounded-lg bg-white/70 p-5 dark:border-gray-800 dark:bg-gray-900/60 flex flex-col';
+    projectCard.className = 'cursor-pointer hover:-translate-y-2 md:hover:scale-105 hover:border-primary dark:hover:border-primary/80 hover:shadow-lg transition-transform duration-300 overflow-hidden w-full border border-gray-300 rounded-lg bg-white/70 p-5 dark:border-gray-800 dark:bg-gray-900/60 flex flex-col';
     projectCard.innerHTML = `
       <div class="flex items-start justify-between gap-4">
         <div>
