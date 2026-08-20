@@ -4,7 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thuyen's Portfolio</title>
+  <title>Minh Thuyen | Portfolio</title>
+
+  <!-- Code gắn Favicon -->
+  <!-- <link rel="icon" type="image/x-icon" href="./favicon.ico"> -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
 
   <!-- File css, js -->
   <link rel="stylesheet" href="style.css">
@@ -54,128 +59,121 @@
   </script>
 
   <style>
-    /* Trạng thái mặc định trước khi xuất hiện */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: all 0.8s ease-out;
-    }
 
-    /* Trạng thái sau khi xuất hiện hoạt ảnh */
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    #mobileMenu.menu-open {
-      visibility: visible;
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
   </style>
 </head>
 
 <body class="font-body text-black dark:text-white transition-colors duration-500 selection:bg-amber/30">
   <!-- <div class="container mx-auto">
   </div> -->
-  <!-- Header & Sidebar -->
-  <header class="fixed z-50  
-    backdrop-blur-lg backdrop-saturate-150
-    bg-white/50 dark:bg-black/50
-    shadow-lg border-b border-white/30 dark:border-black/30
-    text-black dark:text-primary 
-    top-0 w-full h-20 flex items-center  
-    ">
-    <!-- Nav with links for Tablet, Desktop -->
-    <div class="w-full flex h-full items-center justify-between px-4 md:px-24">
-      <div class="hidden md:block flex h-full items-center justify-between mx-auto me-4">
-        <ul class="font-mono flex h-full items-center justify-between gap-4 md:gap-8 text-sm md:text-lg font-medium">
-          <li
-            class="active nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
-            <a href="#">Home</a>
-          </li>
-          <li
-            class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
-            <a href="#about">About</a>
-          </li>
-          <li
-            class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
-            <a href="#skills">Skills</a>
-          </li>
-          <li
-            class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
-            <a href="#projects">Projects</a>
-          </li>
-          <li
-            class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
-            <a href="#education">Education</a>
-          </li>
-          <li
-            class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
-            <a href="#contact">Contact</a>
-          </li>
-        </ul>
-      </div>
+  <div class="header-container">
+    <!-- Header & Sidebar -->
+    <header class="fixed z-50  
+      backdrop-blur-lg backdrop-saturate-150
+      bg-white/50 dark:bg-black/50
+      shadow-lg border-b border-white/30 dark:border-black/30
+      text-black dark:text-primary 
+      top-0 w-full h-20 flex items-center  
+      ">
+      <!-- Nav with links for Tablet, Desktop -->
+      <div class="w-full flex h-full items-center justify-between px-4 md:px-24">
+        <div class="logo">
+          <!-- Logo kèm SVG Icon Terminal -->
+          <a href="#home" class="flex items-center gap-2 group">
+            <!-- Icon SVG Terminal -->
+            <div class="p-2 bg-gray-900 text-white rounded-lg group-hover:bg-primary transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
 
-      <div class="flex h-full ms-auto items-center justify-between">
-        <!-- toggle theme -->
-        <button id="theme-toggle" class="h-10 w-10 rounded-md p-2 
+            </div>
+
+            <!-- Tên của bạn -->
+            <span class="text-xl font-bold text-gray-800 dark:text-white group-hover:text-primary transition-colors">
+              TMT
+            </span>
+          </a>
+        </div>
+
+        <div class="hidden md:block flex h-full items-center justify-between mx-auto me-4">
+          <ul class="font-mono flex h-full items-center justify-between gap-4 md:gap-8 text-sm md:text-lg font-medium">
+            <li
+              class="active nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
+              <a href="#">Home</a>
+            </li>
+            <li
+              class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
+              <a href="#about">About</a>
+            </li>
+            <li
+              class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
+              <a href="#skills">Skills</a>
+            </li>
+            <li
+              class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
+              <a href="#projects">Projects</a>
+            </li>
+            <li
+              class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
+              <a href="#education">Education</a>
+            </li>
+            <li
+              class="nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
+              <a href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="flex h-full ms-auto items-center justify-between">
+          <!-- toggle theme -->
+          <button id="theme-toggle" class="h-10 w-10 rounded-md p-2 
             text-yellow-400/80 dark:text-sky-500
             hover:text-primary dark:hover:text-primary
             border border-yellow-400/60 dark:border-blue-400/80  dark:hover:border-primary hover:border-primary 
             focus:outline-none cursor-pointer flex items-center justify-center transition duration-300 ease-in-out">
-          <div id="icon-moon" class="hidden">
-            <i class="fa-solid fa-moon"></i>
-          </div>
-          <div class="hidden" id="icon-sun">
-            <i class="fa-solid fa-sun"></i>
-          </div>
-        </button>
+            <div id="icon-moon" class="hidden">
+              <i class="fa-solid fa-moon"></i>
+            </div>
+            <div class="hidden" id="icon-sun">
+              <i class="fa-solid fa-sun"></i>
+            </div>
+          </button>
 
-        <!-- toggle menu -->
-        <button id="menu-toggle"
-          class="ms-2 md:hidden h-10 w-10 rounded-md text-dark dark:text-white hover:text-primary dark:hover:text-primary border border-gray dark:hover:border-primary hover:border-primary p-2 focus:outline-none cursor-pointer flex items-center justify-center transition duration-300 ease-in-out">
-          <div class="" id="icon-toggle-menu">
-            <i class="fas fa-bars"></i>
-          </div>
-        </button>
-        <!-- <button id="menu-toggle" class="md:hidden text-white focus:outline-none">
+          <!-- toggle menu -->
+          <button id="menu-toggle"
+            class="ms-2 md:hidden h-10 w-10 rounded-md text-dark dark:text-white hover:text-primary dark:hover:text-primary border border-gray dark:hover:border-primary hover:border-primary p-2 focus:outline-none cursor-pointer flex items-center justify-center transition duration-300 ease-in-out">
+            <div class="" id="icon-toggle-menu">
+              <i class="fas fa-bars"></i>
+            </div>
+          </button>
+          <!-- <button id="menu-toggle" class="md:hidden text-white focus:outline-none">
         </button> -->
 
+        </div>
       </div>
-    </div>
+    </header>
     <!-- Sidebar -->
-    <!-- 
-     top-20 right-0
-      w-full md:w-80 h-[calc(100vh-5rem)]
-      flex flex-col items-end
-      bg-white/80 dark:bg-black/80
-      backdrop-blur-md backdrop-saturate-150
-      border-l border-white/30 dark:border-black/30
-      shadow-lg
-      transition-all duration-300 ease-in-out
-      py-6 z-[60]">
-     -->
     <div id="mobileMenu" class="
-      absolute invisible opacity-0 pointer-events-none -translate-y-full 
-      backdrop-blur-md 
-      bg-white/90 dark:bg-black/90
-      border-b border-white/30 dark:border-black/30
-      shadow-lg 
-      text-black dark:text-primary
-      top-0  right-0 
-      w-full 
-      flex flex-col items-center justify-start
-      translate-y-0 transition-all duration-300 ease-in-out
-      py-6 z-100">
+        fixed invisible opacity-0 pointer-events-none 
+        backdrop-blur-lg backdrop-saturate-150
+        bg-white/50 dark:bg-black/50
+        shadow-lg 
+        border-b border-white/30 dark:border-black/30
+        text-black dark:text-primary
+        top-0 right-0 
+        w-64 h-screen
+        flex flex-col items-center justify-start
+        translate-x-full transition-all duration-300 ease-in-out
+        py-6 z-[100] transform will-change-transform">
       <button id="mobile-close-menu" class="ms-auto me-8 text-black dark:text-white hover:text-primary dark:hover:text-primary
         focus:outline-none cursor-pointer">
         <i class="fas fa-times"></i>
       </button>
 
       <ul
-        class="font-mono mxs-auto flex flex-col h-full items-center justify-between gap-4 md:gap-8 text-sm md:text-lg font-medium">
+        class="font-mono mxs-auto flex flex-col h-full items-center justify-start gap-4 md:gap-8 text-sm md:text-lg font-medium">
         <li
           class="active nav-link text-black dark:text-white dark:hover:text-primary/90 hover:text-primary/90 hover:font-medium hover:border-b-4 hover:border-primary/90  cursor-pointer ">
           <a href="#">Home</a>
@@ -202,8 +200,7 @@
         </li>
       </ul>
     </div>
-
-  </header>
+  </div>
 
   <div class=" mx-auto main-content pt-20 min-h-screen bg-slate-100/70 dark:bg-black/95 transition-colors duration-500">
     <!-- background -->
@@ -446,28 +443,58 @@
 
   const skillsGrid = document.getElementById('skills-grid');
 
+  // skillGroups.forEach(({ key, label, icon }) => {
+  //   const group = document.createElement('article');
+  //   // flex flex-wrap gap-3
+  //   group.className = 'skill-group rounded-lg border border-gray-300 bg-white/70 p-5 dark:border-gray-800 dark:bg-gray-900/60';
+  //   group.innerHTML = `
+  //     <div class="mb-4 flex items-center gap-3 border-b border-gray-200 pb-3 dark:border-gray-800">
+  //       <span class="flex h-9 w-9 items-center justify-center rounded-md bg-primary/15 text-primary">
+  //         <i class="${icon}" aria-hidden="true"></i>
+  //       </span>
+  //       <h2 class="text-xl font-bold text-black dark:text-white">${label}</h2>
+  //     </div>
+  //     <ul class="grid grid-cols-3 sm:grid-cols-4 md md:flex md:justify-start md:flex-wrap gap-2">
+  //       ${data.skills[key].map((skill) => `
+  //         <li class="hover:-translate-y-1 hover:border-primary dark:hover:border-primary/80 hover:text-black transition duration-300 ease-in-out  
+  //         w-20 h-20 flex items-center flex-col gap-1 rounded-md border border-gray-200 bg-white p-2 text-black/80 hover:border-primary dark:hover:border-primary/80 hover:text-black dark:border-gray-800 dark:bg-black/30 dark:text-white/80 dark:hover:text-white">
+  //           <i class="${skill.icon} colored w-5 text-center text-lg" aria-hidden="true"></i>
+  //           <span class="text-center text-[12px] my-auto ">${skill.name}</span>
+  //         </li>
+  //       `).join('')}
+  //     </ul>
+  // `;
+  // skillsGrid.appendChild(group);
+  // });
   skillGroups.forEach(({ key, label, icon }) => {
     const group = document.createElement('article');
-    group.className = 'skill-group rounded-lg border border-gray-300 bg-white/70 p-5 dark:border-gray-800 dark:bg-gray-900/60';
+    group.className = 'skill-group rounded-lg border border-gray-300 bg-white/70 p-5 dark:border-gray-800 dark:bg-gray-900/60 shadow-sm';
     group.innerHTML = `
-      <div class="mb-4 flex items-center gap-3 border-b border-gray-200 pb-3 dark:border-gray-800">
-        <span class="flex h-9 w-9 items-center justify-center rounded-md bg-primary/15 text-primary">
-          <i class="${icon}" aria-hidden="true"></i>
-        </span>
-        <h2 class="text-xl font-bold text-black dark:text-white">${label}</h2>
-      </div>
-      <ul class="flex flex-wrap gap-3">
-        ${data.skills[key].map((skill) => `
-          <li class="hover:-translate-y-1 hover:border-primary dark:hover:border-primary/80 hover:text-black transition duration-300 ease-in-out  
-          w-20 h-20 flex items-center flex-col gap-1 rounded-md border border-gray-200 bg-white p-2 text-black/80 hover:border-primary dark:hover:border-primary/80 hover:text-black dark:border-gray-800 dark:bg-black/30 dark:text-white/80 dark:hover:text-white">
-            <i class="${skill.icon} colored w-5 text-center text-lg" aria-hidden="true"></i>
-            <span class="text-center text-[12px] my-auto ">${skill.name}</span>
-          </li>
-        `).join('')}
-      </ul>
-    `;
+    <div class="mb-4 flex items-center gap-3 border-b border-gray-200 pb-3 dark:border-gray-800">
+      <span class="flex h-9 w-9 items-center justify-center rounded-md bg-primary/15 text-primary">
+        <i class="${icon}" aria-hidden="true"></i>
+      </span>
+      <h2 class="text-xl font-bold text-black dark:text-white">${label}</h2>
+    </div>
+    
+    <!-- SỬA LỖI: Đổi md:flex-start thành md:justify-start: grid grid-cols-3 gap-2 sm:grid-cols-4-->
+    <ul class="grid grid-cols-4 gap-2 sm:grid-cols-5 md:flex md:flex-wrap md:justify-start">
+      ${data.skills[key].map((skill) => `
+        <li class="flex flex-col items-center justify-center gap-2 rounded-md border border-gray-200 bg-white p-2 text-center text-black/80 transition duration-300 ease-in-out transform
+          w-full md:w-24 aspect-square
+          hover:-translate-y-1 hover:border-primary hover:text-black 
+          dark:border-gray-800 dark:bg-black/30 dark:text-white/80 dark:hover:border-primary/80 dark:hover:text-white">
+          
+          <i class="${skill.icon} colored text-2xl h-8 flex items-center justify-center" aria-hidden="true"></i>
+          
+          <span class="text-[11px] font-medium leading-tight line-clamp-2 px-1">${skill.name}</span>
+        </li>
+      `).join('')}
+    </ul>
+  `;
     skillsGrid.appendChild(group);
   });
+
 
   const projectsGrid = document.getElementById('projects-grid');
   data.projects.forEach((project) => {
