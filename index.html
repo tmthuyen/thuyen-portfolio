@@ -342,7 +342,7 @@
   <!-- Footer -->
 
   <!-- <footer class="container mx-auto bg-gray-800 text-white py-4 text-center"> -->
-  <footer class="border-t mt-8 shadow-lg border-gray-300 dark:border-gray-600 top-0 left-0 w-full h-20 flex items-center
+  <footer class="border-t shadow-lg border-gray-300 dark:border-gray-600 top-0 left-0 w-full h-20 flex items-center
     justify-between bg-white dark:bg-black text-black dark:text-primary z-50 py-2 px-4 md:px-24">
     <div class="container mx-auto font-mono flex flex-col md:flex-row h-full items-center md:justify-between">
       <p class="">&copy; 2026 Tran Minh Thuyen</p>
@@ -553,28 +553,34 @@
 
   const contactContent = document.getElementById('contact-content');
   contactContent.innerHTML = `
-    <div class="grid gap-4 md:grid-cols-[1.1fr_0.9fr]">
-      <div class="rounded-lg border border-gray-300 bg-white/70 p-5 dark:border-gray-800 dark:bg-gray-900/60">
+    <div class="grid gap-4 md:grid-cols-2">
+      <div class="rounded-lg border border-gray-300 bg-white/70 py-8 px-4 dark:border-gray-800 dark:bg-gray-900/60">
         <p class="text-lg text-black/70 dark:text-white/70">Interested in working together or discussing a project? Send me a message.</p>
         <a href="mailto:${data.info.email}" class="mt-5 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 font-semibold text-black transition hover:bg-primary/80">
           <i class="fa-solid fa-envelope" aria-hidden="true"></i> ${data.info.email}
         </a>
       </div>
-      <div class="rounded-lg border border-gray-300 bg-white/70 p-5 dark:border-gray-800 dark:bg-gray-900/60">
+      <div class="rounded-lg border border-gray-300 bg-white/70 py-8 px-4 dark:border-gray-800 dark:bg-gray-900/60">
         <div class="flex items-center gap-3 text-black dark:text-white">
           <i class="fa-solid fa-location-dot w-5 text-center text-primary" aria-hidden="true"></i>
           <span>Ho Chi Minh City, Vietnam</span>
         </div>
         <div class="mt-5 flex flex-wrap gap-3">
           ${data.media.map((media) => `
-            <div class="flex items-center justify-center border border-gray-300 dark:border-gray-700 hover:border-primary dark:hover:border-primary p-1 rounded-lg cursor-pointer transition hover:scale-105 hover:shadow-md hover:shadow-primary/50">
+            <div class="
+            flex flex-col items-center justify-center 
+            dark:w-20 dark:h-20 
+            border border-gray-300 dark:border-gray-700 hover:border-primary dark:hover:border-primary 
+            p-1 rounded-lg cursor-pointer transition hover:scale-105 hover:shadow-md hover:shadow-primary/50">
               <a href="${media.link}" target="_blank" rel="noopener noreferrer" aria-label="${media.name}" 
-                  class="flex h-10 w-10 items-center justify-center 
+                  class="flex items-center justify-center 
+                  h-10 w-10
                   p-1
                   transition  dark:text-white"
               >
-                ${media.svg}
-              </a>
+                <img src="${media.svg}" alt="${media.name}" class="h-6 w-6 object-contain" />
+                </a>
+              <p class="hidden dark:block text-sm text-white/70">${media.name}</p>
             </div>
           `).join('')}
         </div>
