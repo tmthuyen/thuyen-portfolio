@@ -13,19 +13,19 @@ export const data = {
   media: [
     {
       name: 'GitHub',
-      icon: 'fa-brands fa-github',
+      icon: 'fa-brands fa-github text-[#333] dark:text-white',
       svg: '/assets/github.svg',
       link: 'https://github.com/tmthuyen',
     },
     {
       name: 'LinkedIn',
-      icon: 'fa-brands fa-linkedin',
+      icon: 'fa-brands fa-linkedin text-[#0072b1]',
       svg: '/assets/linkedin.svg',
       link: 'https://www.linkedin.com/in/thuyentm20/',
     },
     {
       name: 'Facebook',
-      icon: 'fa-brands fa-facebook',
+      icon: 'fa-brands fa-facebook text-[#1877F2]',
       svg: '/assets/facebook.svg',
       link: 'https://www.facebook.com/thuyentm20/',
     },

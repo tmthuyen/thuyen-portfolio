@@ -12,7 +12,7 @@
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
 
   <!-- File css, js -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./assets/style.css">
 
   <!-- Link icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
@@ -24,8 +24,48 @@
   <!-- <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"> -->
   <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> -->
   <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/4.3.2/lib.min.js" integrity="sha512-DYTLafci1AGCm2qyilRQEjUDcDvP7l98x4OVhhD+3x5FbWqnkh/5aujR9RYVqqkmZ7u8ihrTOiMntryeHK7n1A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script> -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      /* --- Colors --- */
+      --color-bg: #0B0F14;
+      --color-bg-light: #F7F9FB;
+      
+      --color-surface: #121821;
+      --color-surface-light: #FFFFFF;
+      
+      --color-border: #1F2937;
+      --color-border-light: #E3E8ED;
+      
+      --color-ink: #E6EDF3;
+      --color-ink-light: #0B0F14;
+      
+      --color-muted: #8B98A5;
+      --color-muted-light: #5B6B79;
+      
+      --color-primary: #2CFF05;
+
+      /* --- Font Families --- */
+      --font-display: "Space Grotesk", sans-serif;
+      --font-body: "Inter", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+
+      /* --- Animations & Keyframes --- */
+      --animate-marquee: marquee 15s linear infinite;
+
+      @keyframes marquee {
+        0% { transform: translateX(0%); }
+        100% { transform: translateX(calc(-50% - 0.25rem)); }
+      }
+    }
+
+    /* --- Dark Mode Configuration ('class') --- */ 
+    @variant dark (&:where(.dark, .dark *));
+  </style>
+
+  <!-- old version tailwind -->
+  <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+  <!-- <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
@@ -56,11 +96,8 @@
         }
       }
     }
-  </script>
+  </script> -->
 
-  <style>
-
-  </style>
 </head>
 
 <body class="font-body text-black dark:text-white transition-colors duration-500 selection:bg-amber/30">
@@ -433,7 +470,7 @@
 
 <!-- scripts render -->
 <script type="module">
-  import { data } from './script.js';
+  import { data } from './assets/script.js';
 
   const skillGroups = [
     { key: 'languages', label: 'Languages', icon: 'fa-solid fa-code' },
@@ -445,29 +482,6 @@
 
   const skillsGrid = document.getElementById('skills-grid');
 
-  // skillGroups.forEach(({ key, label, icon }) => {
-  //   const group = document.createElement('article');
-  //   // flex flex-wrap gap-3
-  //   group.className = 'skill-group rounded-lg border border-gray-300 bg-white/70 p-5 dark:border-gray-800 dark:bg-gray-900/60';
-  //   group.innerHTML = `
-  //     <div class="mb-4 flex items-center gap-3 border-b border-gray-200 pb-3 dark:border-gray-800">
-  //       <span class="flex h-9 w-9 items-center justify-center rounded-md bg-primary/15 text-primary">
-  //         <i class="${icon}" aria-hidden="true"></i>
-  //       </span>
-  //       <h2 class="text-xl font-bold text-black dark:text-white">${label}</h2>
-  //     </div>
-  //     <ul class="grid grid-cols-3 sm:grid-cols-4 md md:flex md:justify-start md:flex-wrap gap-2">
-  //       ${data.skills[key].map((skill) => `
-  //         <li class="hover:-translate-y-1 hover:border-primary dark:hover:border-primary/80 hover:text-black transition duration-300 ease-in-out  
-  //         w-20 h-20 flex items-center flex-col gap-1 rounded-md border border-gray-200 bg-white p-2 text-black/80 hover:border-primary dark:hover:border-primary/80 hover:text-black dark:border-gray-800 dark:bg-black/30 dark:text-white/80 dark:hover:text-white">
-  //           <i class="${skill.icon} colored w-5 text-center text-lg" aria-hidden="true"></i>
-  //           <span class="text-center text-[12px] my-auto ">${skill.name}</span>
-  //         </li>
-  //       `).join('')}
-  //     </ul>
-  // `;
-  // skillsGrid.appendChild(group);
-  // });
   skillGroups.forEach(({ key, label, icon }) => {
     const group = document.createElement('article');
     group.className = 'skill-group rounded-lg border border-gray-300 bg-white/70 p-5 dark:border-gray-800 dark:bg-gray-900/60 shadow-sm';
@@ -569,18 +583,15 @@
           ${data.media.map((media) => `
             <div class="
             flex flex-col items-center justify-center 
-            dark:w-20 dark:h-20 
             border border-gray-300 dark:border-gray-700 hover:border-primary dark:hover:border-primary 
-            p-1 rounded-lg cursor-pointer transition hover:scale-105 hover:shadow-md hover:shadow-primary/50">
+            rounded-lg cursor-pointer transition hover:scale-105 hover:shadow-md hover:shadow-primary/50">
               <a href="${media.link}" target="_blank" rel="noopener noreferrer" aria-label="${media.name}" 
                   class="flex items-center justify-center 
-                  h-10 w-10
                   p-1
                   transition  dark:text-white"
               >
-                <img src="${media.svg}" alt="${media.name}" class="h-6 w-6 object-contain" />
+                <i class="${media.icon} text-3xl" aria-hidden="true"></i>
                 </a>
-              <p class="hidden dark:block text-sm text-white/70">${media.name}</p>
             </div>
           `).join('')}
         </div>
@@ -733,7 +744,7 @@
           parentLi.classList.add('text-primary/90', 'border-b-4', 'border-primary/90', 'active');
 
           // Lưu lại số thứ tự của section đang active (index bắt đầu từ 0)
-          console.log('Active section index:', index);
+          // console.log('Active section index:', index);
           activeIndex = index % (navLinks.length / 2); // Đảm bảo index không vượt quá số lượng section
         }
 
