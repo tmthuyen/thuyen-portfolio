@@ -232,11 +232,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
   menuToggle.addEventListener('click', () => {
-    console.log('Open menu');
+    // console.log('Open menu');
     handleMenuToggle();
   });
   mobileCloseMenu.addEventListener('click', () => {
-    console.log('Close menu');
+    // console.log('Close menu');
     handleMenuToggle();
   });
   mobileMenu.querySelectorAll('a').forEach((a) => {
@@ -290,13 +290,18 @@ document.addEventListener('DOMContentLoaded', function () {
   // BIẾN KHÓA: Dùng để chặn Scroll Spy khi đang click cuộn trang
   let isClickScrolling = false;
 
-  // Hàm tiện ích để cập nhật giao diện Active
+  const progressBar = document.getElementById('scroll-progress');
+
+  // Hàm tiện ích để cập nhật giao diện Active và Thanh tiến trình
   function updateActiveNav(targetHref) {
-    navLinks.forEach((link) => {
+    let activeIndex = 0; // Biến lưu vị trí section hiện tại
+
+    navLinks.forEach((link, index) => {
       const parentLi = link.parentElement;
       // Xóa active hiện tại
       parentLi.classList.remove(
-        'text-primary/90',
+        'text-primary',
+        'dark:text-primary',
         'border-b-4',
         'border-primary/90',
         'active',
@@ -307,13 +312,26 @@ document.addEventListener('DOMContentLoaded', function () {
       if (link.getAttribute('href') === targetHref) {
         parentLi.classList.remove('text-black', 'dark:text-white');
         parentLi.classList.add(
-          'text-primary/90',
+          'text-primary',
+          'dark:text-primary',
           'border-b-4',
           'border-primary/90',
           'active',
         );
+
+        // Lưu lại số thứ tự của section đang active (index bắt đầu từ 0)
+        // console.log('Active section index:', index);
+        activeIndex = index % (navLinks.length / 2); // Đảm bảo index không vượt quá số lượng section
       }
     });
+
+    // TÍNH TOÁN THANH TIẾN TRÌNH (Dựa trên số lượng section)
+    if (progressBar) {
+      const totalSections = navLinks.length / 2;
+      // Công thức: (Vị trí hiện tại + 1) / Tổng số section * 100
+      const progressPercentage = ((activeIndex + 1) / totalSections) * 100;
+      progressBar.style.width = progressPercentage + '%';
+    }
   }
 
   // ==========================================
@@ -376,45 +394,20 @@ document.addEventListener('DOMContentLoaded', function () {
     observer.observe(section);
   });
 
-  const progressBar = document.getElementById('scroll-progress');
-
-  // Hàm tiện ích để cập nhật giao diện Active và Thanh tiến trình
-  function updateActiveNav(targetHref) {
-    let activeIndex = 0; // Biến lưu vị trí section hiện tại
-
-    navLinks.forEach((link, index) => {
-      const parentLi = link.parentElement;
-      // Xóa active hiện tại
-      parentLi.classList.remove(
-        'text-primary/90',
-        'border-b-4',
-        'border-primary/90',
-        'active',
-      );
-      parentLi.classList.add('text-black', 'dark:text-white');
-
-      // Thêm active cho link khớp
-      if (link.getAttribute('href') === targetHref) {
-        parentLi.classList.remove('text-black', 'dark:text-white');
-        parentLi.classList.add(
-          'text-primary/90',
-          'border-b-4',
-          'border-primary/90',
-          'active',
-        );
-
-        // Lưu lại số thứ tự của section đang active (index bắt đầu từ 0)
-        // console.log('Active section index:', index);
-        activeIndex = index % (navLinks.length / 2); // Đảm bảo index không vượt quá số lượng section
+  // sử lý 2 link projects và contact section intro
+  const clickToJumpLinks = document.querySelectorAll('.click-to-jump');
+  clickToJumpLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = link.getAttribute('href').substring(1);
+      const target = document.getElementById(targetId);
+      if (target) {
+        const navbarHeight = 80;
+        window.scrollTo({
+          top: target.offsetTop - navbarHeight,
+          behavior: 'smooth',
+        });
       }
     });
-
-    // TÍNH TOÁN THANH TIẾN TRÌNH (Dựa trên số lượng section)
-    if (progressBar) {
-      const totalSections = navLinks.length / 2;
-      // Công thức: (Vị trí hiện tại + 1) / Tổng số section * 100
-      const progressPercentage = ((activeIndex + 1) / totalSections) * 100;
-      progressBar.style.width = progressPercentage + '%';
-    }
-  }
+  });
 });
